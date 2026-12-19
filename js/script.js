@@ -14,7 +14,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
     initMobileMenu();
     initNavHighlight();
-    initCounterAnimation();
     loadProjects();
     loadInsights();
   });
@@ -67,11 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!typedElement) return;
     
     const phrases = [
-      'structural systems',
-      'clean interfaces',
-      'scalable code',
-      'design systems',
-      'Deployment'
+      'reliable release checks',
+      'automated test suites',
+      'clear quality signals',
+      'better user experiences'
     ];
     
     let phraseIndex = 0;
@@ -422,26 +420,59 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
       submitBtn.disabled = true;
       
-      // Simulate form submission (replace with actual API call)
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Success message
       const formStatus = document.getElementById('formStatus');
-      formStatus.className = 'form-status success';
-      formStatus.innerHTML = '✓ Message sent successfully! I\'ll get back to you soon.';
-      
-      // Reset form
-      form.reset();
-      
-      // Reset button
-      submitBtn.innerHTML = originalText;
-      submitBtn.disabled = false;
-      
-      // Clear success message after 5 seconds
-      setTimeout(() => {
-        formStatus.className = 'form-status';
-        formStatus.innerHTML = '';
-      }, 5000);
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
+      try {
+        const config = window.SUPABASE_CONFIG || {};
+        const supabaseUrl = typeof config.url === 'string' ? config.url.replace(/\/+$/, '') : '';
+        const publishableKey = typeof config.publishableKey === 'string' ? config.publishableKey : '';
+
+        if (!supabaseUrl || !publishableKey) {
+          throw new Error('The contact form is not configured yet. Please email me directly.');
+        }
+
+        const response = await fetch(`${supabaseUrl}/rest/v1/contact_messages`, {
+          method: 'POST',
+          headers: {
+            apikey: publishableKey,
+            Authorization: `Bearer ${publishableKey}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            subject: subject || null,
+            message
+          })
+        });
+
+        if (!response.ok) {
+          const details = await response.text();
+          console.error(`Supabase contact submission failed (${response.status}):`, details);
+          throw new Error('Unable to send your message right now. Please try again later.');
+        }
+
+        formStatus.className = 'form-status success';
+        formStatus.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
+        form.reset();
+
+        setTimeout(() => {
+          formStatus.className = 'form-status';
+          formStatus.textContent = '';
+        }, 5000);
+      } catch (error) {
+        console.error('Contact form submission failed:', error);
+        formStatus.className = 'form-status error';
+        formStatus.textContent = error instanceof Error
+          ? error.message
+          : 'Unable to send your message right now. Please try again later.';
+      } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
     });
   }
   
@@ -471,14 +502,28 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBackToTop() {
     const backBtn = document.getElementById('backToTop');
     if (!backBtn) return;
-    
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 500) {
+
+    const footer = document.querySelector('.site-footer');
+    let footerVisible = false;
+
+    const updateVisibility = () => {
+      if (window.scrollY > 500 && !footerVisible) {
         backBtn.classList.add('visible');
       } else {
         backBtn.classList.remove('visible');
       }
-    });
+    };
+
+    if (footer) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        footerVisible = entry.isIntersecting;
+        updateVisibility();
+      });
+      footerObserver.observe(footer);
+    }
+
+    window.addEventListener('scroll', updateVisibility);
+    updateVisibility();
     
     backBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -563,46 +608,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   // ========================================
-  // 11. COUNTER ANIMATION
-  // ========================================
-  function initCounterAnimation() {
-    const statObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const statCards = document.querySelectorAll('.stat-card');
-          statCards.forEach(card => {
-            const target = parseInt(card.dataset.count);
-            const numberElement = card.querySelector('.stat-number');
-            if (numberElement && !numberElement.dataset.animated) {
-              animateNumber(numberElement, target);
-              numberElement.dataset.animated = 'true';
-            }
-          });
-          statObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    
-    const heroStats = document.querySelector('.hero-stats');
-    if (heroStats) statObserver.observe(heroStats);
-  }
-  
-  function animateNumber(element, target) {
-    let current = 0;
-    const increment = target / 50;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        element.textContent = target;
-        clearInterval(timer);
-      } else {
-        element.textContent = Math.floor(current);
-      }
-    }, 20);
-  }
-  
-  // ========================================
-  // 12. SMOOTH SCROLLING FOR ALL ANCHOR LINKS
+  // 11. SMOOTH SCROLLING FOR ALL ANCHOR LINKS
   // ========================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
