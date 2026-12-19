@@ -8,6 +8,21 @@
 
     <title>Travel Story</title>
 
+    <script>
+        if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+            if (location.hash) {
+                history.replaceState(history.state, '', location.pathname + location.search);
+            }
+            history.scrollRestoration = 'manual';
+            window.addEventListener('pageshow', () => {
+                requestAnimationFrame(() => {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                    history.scrollRestoration = 'auto';
+                });
+            }, { once: true });
+        }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">

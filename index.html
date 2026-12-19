@@ -7,6 +7,21 @@
   <meta name="keywords" content="quality analyst engineer, test automation, Python Selenium, API testing, data quality">
   <meta name="author" content="Kishan Kunwar">
   <title>Kishan Kunwar · Quality Analyst Engineer</title>
+
+  <script>
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      if (location.hash) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      history.scrollRestoration = 'manual';
+      window.addEventListener('pageshow', () => {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          history.scrollRestoration = 'auto';
+        });
+      }, { once: true });
+    }
+  </script>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
