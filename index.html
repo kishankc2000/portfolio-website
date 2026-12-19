@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kishan Kunwar - Automation Architect specializing in automating design systems on each build and deployment">
+  <meta name="keywords" content="frontend architect, design system, UI engineer, structural design">
+  <meta name="author" content="Kishan Kunwar">
+  <title>Kishan Kunwar · Quality Analyst Engineer</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Loading Animation -->
+  <div class="loader" id="loader">
+    <div class="loader-content">
+      <span class="loader-text">Loading structural system...</span>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor (Desktop only) -->
+  <div class="custom-cursor" id="customCursor"></div>
+
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+ 
+<!-- Header -->
+<!-- Header -->
+<header class="site-header" id="header">
+  <div class="container header-container">
+
+    <div class="logo">
+      <a href="#home" class="logo-link">
+        <img
+          src="assets/images/IMG_5195.jpg"
+          alt="Kishan Kunwar"
+          class="profile-logo"
+        >
+        <span class="logo-text">KISHAN KUNWAR</span>
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="primary-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home" class="nav-link" data-nav="home">Home</a></li>
+        <li><a href="#work" class="nav-link" data-nav="work">Work</a></li>
+        <li><a href="#about" class="nav-link" data-nav="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-nav="skills">Skills</a></li>
+        <li><a href="#insights" class="nav-link" data-nav="insights">Insights</a></li>
+        <li><a href="#contact" class="nav-link" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button
+      class="mobile-menu-toggle"
+      id="mobileMenuToggle"
+      aria-label="Menu"
+      aria-expanded="false"
+    >
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+
+  </div>
+</header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-accent">✦ Quality Analyst Engineer</span>
+          </div>
+          <h1 class="display-1">
+            <span class="text-reveal">Kishan</span>
+            <span class="text-reveal">Kunwar</span>
+          </h1>
+          <div class="typed-wrapper">
+            <p class="hero-description">Engineer who builds <span class="typed-text" id="typedText"></span><span class="cursor">|</span></p>
+          </div>
+          <p class="hero-subtext">Automation systems · CI/CD pipelines · Deployment</p>
+          
+          <div class="hero-actions">
+            <a href="#work" class="btn-primary">
+              <span>View projects</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <span>Let's connect</span>
+              <i class="fas fa-comment"></i>
+            </a>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat-card" data-count="6">
+              <span class="stat-number" id="statYears">0</span>
+              <span class="stat-label">Years experience</span>
+            </div>
+            <div class="stat-card" data-count="24">
+              <span class="stat-number" id="statProjects">0</span>
+              <span class="stat-label">Projects delivered</span>
+            </div>
+            <div class="stat-card" data-count="100">
+              <span class="stat-number" id="statClients">0</span>
+              <span class="stat-label">Client satisfaction</span>
+              <span class="stat-symbol">%</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="code-block">
+            <pre><code><span class="code-keyword">const</span> <span class="code-variable">architect</span> = {
+  <span class="code-property">name</span>: <span class="code-string">"Kishan Kunwar"</span>,
+  <span class="code-property">philosophy</span>: <span class="code-string">"structural"</span>,
+  <span class="code-property">tools</span>: [<span class="code-string">"React"</span>, <span class="code-string">"Vue"</span>, <span class="code-string">"Node"</span>],
+  <span class="code-property">mission</span>: <span class="code-string">"Build lasting systems"</span>
+};</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Section with Filters -->
+    <section id="work" class="section work-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">✦ Portfolio</span>
+          <h2 class="display-2">Featured work</h2>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All projects</button>
+            <button class="filter-btn" data-filter="design-system">Design systems</button>
+            <button class="filter-btn" data-filter="frontend">Frontend</button>
+            <button class="filter-btn" data-filter="tooling">Tooling</button>
+          </div>
+        </div>
+        
+        <div class="work-grid" id="workGrid">
+          <!-- Projects will be dynamically loaded via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <span class="overline">✦ Philosophy</span>
+            <h2 class="display-2">"The real fix is structural."</h2>
+            <p class="body-text">I'm Kishan, a frontend architect who believes that great software isn't built on patches—it's built on solid foundations. With 6+ years of experience shaping design systems and frontend infrastructures, I've helped teams move from chaos to clarity through intentional architecture.</p>
+            <p class="body-text">My approach combines technical rigor with human-centered design. Every component, every color, every spacing decision serves a purpose: reducing cognitive load and creating interfaces that feel effortless.</p>
+            
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <i class="fas fa-code"></i>
+                <span>Clean, maintainable code</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fas fa-paint-brush"></i>
+                <span>Design system expertise</span>
+              </div>
+              <div class="highlight-item">
+                <i class="fas fa-rocket"></i>
+                <span>Performance optimization</span>
+              </div>
+            </div>
+            
+            <a href="#contact" class="btn-secondary">
+              <span>Start a conversation</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          
+          <div class="about-testimonial">
+            <div class="testimonial-card">
+              <i class="fas fa-quote-left"></i>
+              <p class="testimonial-text">"Kishan's structural approach transformed our codebase. We saw a 40% reduction in bugs and a 60% faster onboarding for new developers."</p>
+              <div class="testimonial-author">
+                <strong>Sarah Chen</strong>
+                <span>CTO, TechFlow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">✦ Expertise</span>
+          <h2 class="display-2">Technical Expertise</h2>
+        </div>
+        
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3 class="heading-3">QA and Testing</h3>
+            <div class="skill-items">
+              <div class="skill-item" data-skill="95">
+                <span>Python-Selenium</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="95">
+                <span>Manual Testing</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="90">
+                <span>API Testing</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="88">
+                <span>Test Automation</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="skill-category">
+            <h3 class="heading-3">Data And Analytics</h3>
+            <div class="skill-items">
+              <div class="skill-item" data-skill="92">
+                <span>Pandas and Numpy</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="88">
+                <span>Matplotlib and Seaborn</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="88">
+                <span>EDA and Data Preprocessing</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="85">
+                <span>SQL</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="skill-category">
+            <h3 class="heading-3">Soft Skills</h3>
+            <div class="skill-items">
+              <div class="skill-item" data-skill="90">
+                <span>Problem Solving and Analytical Thinking</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="87">
+                <span>Communication and Team Collaboration</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 87%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="92">
+                <span>Continuous Learning</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 92%"></div></div>
+              </div>
+              <div class="skill-item" data-skill="87">
+                <span>Attention to Detail</span>
+                <div class="skill-bar"><div class="skill-progress" style="width: 87%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights/Blog Section -->
+    <section id="insights" class="section insights-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline">✦ Latest insights</span>
+          <h2 class="display-2">Travel Stories and Galleries</h2>
+        </div>
+        
+        <div class="insight-grid" id="insightGrid">
+          <!-- Blog posts loaded dynamically -->
+        </div>
+        
+        <div class="view-all">
+          <a href="#" class="btn-secondary" id="viewAllBtn">
+            <span>View all articles</span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Form -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <span class="overline">✦ Get in touch</span>
+            <h2 class="display-2">Let's build something structural</h2>
+            <p class="body-text">Available for freelance work, consultancy, or team augmentation. I'd love to hear about your next project.</p>
+            
+            <div class="contact-details">
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <strong>Email</strong>
+                  <a aria-label="Email">
+                    Kishankc949@gmail.com
+                  </a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fab fa-github"></i>
+                <div>
+                  <strong>GitHub</strong>
+                  <a href="https://github.com/kishankc2000">Kishan Kunwar</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <i class="fab fa-linkedin"></i>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <a href="https://www.linkedin.com/in/kishan-kc07/">Kishan Kunwar</a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="availability">
+              <span class="status-dot"></span>
+              <span>Available for work</span>
+            </div>
+          </div>
+          
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name" class="form-label">Name *</label>
+              <input type="text" id="name" name="name" class="text-input" required>
+              <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" id="email" name="email" class="text-input" required>
+              <span class="error-message"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" name="subject" class="text-input">
+            </div>
+            
+            <div class="form-group">
+              <label for="message" class="form-label">Message *</label>
+              <textarea id="message" name="message" rows="5" class="text-input" required></textarea>
+              <span class="error-message"></span>
+            </div>
+            
+            <button type="submit" class="btn-primary full-width" id="submitBtn">
+              <span>Send message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">{ KK }</span>
+          <p>Building structural systems for the modern web.</p>
+        </div>
+        
+        <div class="footer-links">
+          <div class="footer-nav">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-social">
+            <h4>Connect</h4>
+            <div class="social-icons">
+              <a href="https://github.com/kishankc2000" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/kishan-kc07/" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://x.com/" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a aria-label="Email">
+                <i class="fas fa-envelope"></i>
+              </a>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kishan Kunwar. All rights reserved.</span>
+        <span>Built with structural precision</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="js/insights-data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
