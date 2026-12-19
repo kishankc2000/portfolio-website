@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b5a73"/>
+      <stop offset="0.6" stop-color="#9db8c9"/>
+      <stop offset="1" stop-color="#dfe8ee"/>
+    </linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c9d6df"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <polygon points="-20,470 190,250 300,340 430,170 640,420 820,300 820,620 -20,620" fill="#5d7486"/>
+  <polygon points="430,170 520,300 470,280 430,330 390,270 350,300" fill="url(#snow)"/>
+  <polygon points="190,250 245,320 215,310 190,345 160,300" fill="url(#snow)"/>
+  <polygon points="-20,500 220,400 420,480 620,410 820,490 820,620 -20,620" fill="#8da1b0"/>
+  <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.9" transform="translate(400 300)">
+    <rect x="-34" y="-24" width="68" height="48" rx="6" fill="none"/>
+    <circle cx="0" cy="0" r="13"/>
+    <path d="M-14 -24 l6 -9 h16 l6 9"/>
+  </g>
+  <text x="400" y="372" text-anchor="middle" font-family="sans-serif" font-size="20" letter-spacing="4" fill="#ffffff" opacity="0.9">PHOTO COMING SOON</text>
+</svg>
