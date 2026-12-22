@@ -5,10 +5,22 @@ A responsive personal portfolio website featuring project highlights, travel sto
 ## Built with
 
 - HTML
+- Tailwind CSS
 - CSS
 - Vanilla JavaScript
 
-There is no build step or package installation required.
+The generated Tailwind stylesheet is committed, so the site can be hosted as static files without a build step.
+
+## Update Tailwind styles
+
+Install the development dependency and regenerate the stylesheet whenever Tailwind utility classes change:
+
+```bash
+npm install
+npm run build:css
+```
+
+Commit the updated `css/tailwind.css` with your changes.
 
 ## Run locally
 
@@ -19,6 +31,18 @@ python3 -m http.server 8000
 ```
 
 Then visit [http://localhost:8000](http://localhost:8000).
+
+## Welcome intro media
+
+The welcome intro streams Mixkit's [Aerial flight through Himalayas](https://mixkit.co/free-stock-video/aerial-flight-through-himalayas-16130/) clip with a poster fallback. Mixkit's free version is restricted to personal use; confirm the license suits your use before publishing.
+
+## Hero background media
+
+The hero background uses Mixkit's [Animation of futuristic devices](https://mixkit.co/free-stock-video/animation-of-futuristic-devices-99786/) clip under the [Mixkit Stock Video Free License](https://mixkit.co/license/#videoFree), which allows personal or commercial use. The 720p video and poster are stored in `assets/videos/tech-background.mp4` and `assets/images/tech-background-poster.jpg`.
+
+## Fixed workspace background
+
+The portfolio uses a fixed, locally stored workspace photo behind the page content. The image is from [Unsplash](https://images.unsplash.com/photo-1498050108023-c5249f4df085) under the [Unsplash License](https://unsplash.com/license), with a navy overlay to keep text and project cards readable. The image is stored at `assets/images/workspace-background.jpg`.
 
 ## Supabase contact form
 
@@ -45,6 +69,8 @@ The SQL script enables row-level security and grants anonymous visitors insert p
 - `index.html` — Portfolio landing page
 - `blog.html` — Travel story page
 - `css/styles.css` — Site styles
+- `css/tailwind.input.css` — Tailwind CSS input
+- `css/tailwind.css` — Generated Tailwind utilities used by the site
 - `js/script.js` — Portfolio interactions and story cards
 - `js/supabase-config.js` — Public Supabase project URL and publishable key
 - `supabase/schema.sql` — Contact table and insert-only RLS policy

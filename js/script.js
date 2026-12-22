@@ -5,9 +5,8 @@
 
 // Wait for DOM to load
 document.addEventListener('DOMContentLoaded', () => {
-    initLoader();
-    initCustomCursor();
-    initTypedText();
+    initWelcomeIntro();
+    initHeroBackgroundVideo();
     initScrollAnimations();
     initProjectFilters();
     initFormHandler();
@@ -17,92 +16,71 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProjects();
     loadInsights();
   });
-  
-  // ========================================
-  // 1. LOADER ANIMATION
-  // ========================================
-  function initLoader() {
-    const loader = document.getElementById('loader');
-    if (loader) {
-      setTimeout(() => {
-        loader.classList.add('hide');
-        setTimeout(() => {
-          loader.style.display = 'none';
-        }, 500);
-      }, 2000);
-    }
-  }
-  
-  // ========================================
-  // 2. CUSTOM CURSOR
-  // ========================================
-  function initCustomCursor() {
-    const cursor = document.getElementById('customCursor');
-    if (!cursor) return;
-    
-    const isTouch = 'ontouchstart' in window;
-    if (isTouch) {
-      cursor.style.display = 'none';
+
+  function initWelcomeIntro() {
+    const intro = document.getElementById('welcomeIntro');
+    if (!intro) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      intro.remove();
       return;
     }
-    
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    
-    const interactiveElements = document.querySelectorAll('a, button, .btn-primary, .btn-secondary, .filter-btn, .project-card');
-    interactiveElements.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('active'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
-    });
-  }
-  
-  // ========================================
-  // 3. TYPED TEXT ANIMATION
-  // ========================================
-  function initTypedText() {
-    const typedElement = document.getElementById('typedText');
-    if (!typedElement) return;
-    
-    const phrases = [
-      'reliable release checks',
-      'automated test suites',
-      'clear quality signals',
-      'better user experiences'
-    ];
-    
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let currentText = '';
-    
-    function type() {
-      const currentPhrase = phrases[phraseIndex];
-      
-      if (isDeleting) {
-        currentText = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
+
+    const skipButton = document.getElementById('skipWelcomeIntro');
+    const enterLink = document.getElementById('enterPortfolio');
+    const introVideo = intro.querySelector('video');
+    let dismissed = false;
+    let dismissTimeout;
+
+    document.body.classList.add('welcome-intro-active');
+
+    if (introVideo) {
+      introVideo.addEventListener('error', () => {
+        console.error('Welcome intro video failed to load; the poster image will be shown instead.');
+      }, { once: true });
+
+      const startVideo = () => {
+        if (dismissed) return;
+        introVideo.play().catch(error => {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+          console.warn('Welcome intro video could not autoplay; the poster image will be shown instead.', error);
+        });
+      };
+
+      if (introVideo.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        startVideo();
       } else {
-        currentText = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-      }
-      
-      typedElement.textContent = currentText;
-      
-      if (!isDeleting && charIndex === currentPhrase.length) {
-        isDeleting = true;
-        setTimeout(type, 2000);
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        setTimeout(type, 500);
-      } else {
-        setTimeout(type, isDeleting ? 50 : 100);
+        introVideo.addEventListener('loadedmetadata', startVideo, { once: true });
       }
     }
-    
-    type();
+
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      window.clearTimeout(dismissTimeout);
+      introVideo?.pause();
+      intro.classList.add('hide');
+      document.body.classList.remove('welcome-intro-active');
+      window.setTimeout(() => intro.remove(), 500);
+    };
+
+    skipButton?.addEventListener('click', dismiss);
+    enterLink?.addEventListener('click', dismiss);
+    dismissTimeout = window.setTimeout(dismiss, 5000);
+  }
+
+  function initHeroBackgroundVideo() {
+    const video = document.querySelector('.hero-background__video');
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    video.addEventListener('error', () => {
+      console.error('Hero background video failed to load; the poster image will be shown instead.');
+    }, { once: true });
+
+    video.play().catch(error => {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      console.warn('Hero background video could not autoplay; the poster image will be shown instead.', error);
+    });
   }
   
   // ========================================
@@ -110,6 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ========================================
   function initScrollAnimations() {
     const sections = document.querySelectorAll('.section');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sections.forEach(section => section.classList.add('visible'));
+      return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -200,16 +183,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!workGrid) return;
     
     workGrid.innerHTML = projectsData.map(project => `
-      <article class="project-card" data-category="${project.category}">
+      <article class="project-card group rounded-2xl p-6 transition-transform duration-300 sm:p-8" data-category="${project.category}">
         <div class="project-meta">
-          <span class="project-category">${project.category.replace('-', ' ')}</span>
+          <span class="project-category rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wide">${project.category.replace('-', ' ')}</span>
           <span class="project-year">${project.year}</span>
         </div>
-        <h3 class="project-title">${project.title}</h3>
+        <h3 class="project-title font-sans font-semibold tracking-tight">${project.title}</h3>
         <p class="project-description">${project.description}</p>
-        <a href="${project.link}" class="project-link">
+        <a href="${project.link}" class="project-link group/link rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">
           <span>View project</span>
-          <i class="fas fa-arrow-right"></i>
+          <i class="fas fa-arrow-right transition-transform group-hover/link:translate-x-1" aria-hidden="true"></i>
         </a>
       </article>
     `).join('');
@@ -222,8 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         // Update active state
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         
         const filter = btn.dataset.filter;
         
@@ -286,11 +273,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return `
                 <a href="blog.html?post=${encodeURIComponent(insight.id)}"
-                   class="insight-card"
+                   class="insight-card group rounded-2xl shadow-lg shadow-slate-900/10"
                    aria-label="Read story: ${insight.title}">
 
                     <div class="insight-media">
-                        <img src="${cover}"
+                        <img class="transition-transform duration-700 ease-out group-hover:scale-105"
+                             src="${cover}"
                              alt="${insight.title}"
                              loading="lazy"
                              onerror="this.onerror=null; this.src='${placeholder}';">
@@ -538,13 +526,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const navMenu = document.querySelector('.primary-nav');
     
     if (toggleBtn && navMenu) {
-      toggleBtn.addEventListener('click', () => {
-        navMenu.classList.toggle('nav-open');
-        document.body.classList.toggle('no-scroll');
-        
-        // Animate hamburger
+      const setMenuOpen = (isOpen) => {
+        navMenu.classList.toggle('nav-open', isOpen);
+        document.body.classList.toggle('no-scroll', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+        toggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+
         const lines = document.querySelectorAll('.hamburger-line');
-        if (navMenu.classList.contains('nav-open')) {
+        if (isOpen) {
           lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
           lines[1].style.opacity = '0';
           lines[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
@@ -553,18 +542,21 @@ document.addEventListener('DOMContentLoaded', () => {
           lines[1].style.opacity = '1';
           lines[2].style.transform = 'none';
         }
+      };
+
+      toggleBtn.addEventListener('click', () => {
+        setMenuOpen(toggleBtn.getAttribute('aria-expanded') !== 'true');
       });
       
-      // Close menu when clicking a link
       document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          navMenu.classList.remove('nav-open');
-          document.body.classList.remove('no-scroll');
-          const lines = document.querySelectorAll('.hamburger-line');
-          lines[0].style.transform = 'none';
-          lines[1].style.opacity = '1';
-          lines[2].style.transform = 'none';
-        });
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          toggleBtn.focus();
+        }
       });
     }
   }
@@ -621,23 +613,6 @@ document.addEventListener('DOMContentLoaded', () => {
         target.scrollIntoView({ behavior: 'smooth' });
       }
     });
-  });
-  
-  // ========================================
-  // 13. ADD HOVER EFFECTS FOR PROJECT CARDS
-  // ========================================
-  document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('.project-card')) {
-      const card = e.target.closest('.project-card');
-      card.style.transform = 'translateY(-4px)';
-    }
-  });
-  
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.closest('.project-card')) {
-      const card = e.target.closest('.project-card');
-      card.style.transform = '';
-    }
   });
   
   console.log('🚀 Portfolio website fully loaded and functional!');
